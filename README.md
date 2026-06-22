@@ -1,19 +1,52 @@
-This repo contains all of the files necessary to replicate the analyses for "Tough Shift: The Temporal Dynamics of Police Discretion" By Marc Olson and Ian T. Adams (https://doi.org/10.21428/cb6ab371.9edfff8f)
+# Tough Shift: The Temporal Dynamics of Police Discretion
 
-The raw data pulled directly from Phoenix Police Department's webiste is in in the data folder.
+Replication materials for:
 
-For complete reproduction of all analyses, scripts should be run in number order, from 01 to 09.
+> **Tough Shift: The Temporal Dynamics of Police Discretion**
+> Marc Olson and Ian T. Adams
+> https://doi.org/10.21428/cb6ab371.9edfff8f
 
-The main findings are reproduced in script 02, and figures and tables for the main manuscript are reproduced in script 03
+## Repository contents
 
-Script 02 is an iterative analysis procedure in which the random assignment of ambiguous citations are randomly assigned and full models are run 1000 times
+| Folder | Contents |
+| --- | --- |
+| `data/` | Raw data pulled directly from the Phoenix Police Department's website |
+| `scripts/` | Analysis scripts, numbered `01`–`09` in run order |
+| `results/` | Pre-run iteration summaries needed to regenerate the figures and tables |
 
-This process takes ~6 hours. To bypass this, users can skip to 03, which will read in the pre-run iterations used in the manuscript, reproducing the figures without the lengthy iterative procedure.
+## Requirements
 
-Script 06 operates in the same way with 1000 iterations.
+- **R**
+- Packages: `tidyverse`, `fixest`, `arrow`, and `future` / `future.apply` (for the parallelized iterations), plus their dependencies
 
-To bypass this, users can skip to 08 and 09, where the pre-run iterations used in the manuscript will be read in to reproduce the figures.
+## Reproducing the analysis
 
-The full reruns will overwrite these pre-run iterations, and then produce the figures and tables.
+For a complete reproduction, run the scripts in numerical order, `01` → `09`.
 
-Any inquiries can be directed to the corresponding author, Marc Olson (mcolson@email.sc.edu)
+| Script | Purpose |
+| --- | --- |
+| `01` | Clean the raw data into analysis-ready files |
+| `02` | **Main analysis** — iterative randomization procedure (1,000 iterations) |
+| `02b` | Percentage-change effects for the manuscript narrative |
+| `03` | Figures and tables for the main manuscript |
+| `04` | Build robustness panels (listwise deletion, worst-case bounds) |
+| `05` | Robustness checks (listwise, bounds, rolling-window inference, officer activity) |
+| `06` | Lagged calls-for-service analysis (1,000 iterations) |
+| `07` | Officer-activity heterogeneity |
+| `08` | Appendix figures |
+| `09` | Appendix tables |
+
+### A note on runtime
+
+Script `02` randomly assigns the ambiguous citations and re-runs the full set of models **1,000 times**; this takes **~6 hours**. Script `06` works the same way.
+
+To skip the long iterative steps, the pre-run iterations used in the manuscript are included in `results/`:
+
+- Run **`03`** directly to reproduce the main-text figures and tables from the stored iterations.
+- Run **`08`** and **`09`** directly to reproduce the appendix figures and tables.
+
+> ⚠️ Running `02` and `06` in full will **overwrite** the stored pre-run iterations before regenerating the outputs.
+
+## Contact
+
+Inquiries can be directed to the corresponding author, Marc Olson (mcolson@email.sc.edu).
