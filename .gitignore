@@ -1,7 +1,7 @@
 *
 !*/
 !.gitignore
-!**/*.R
+!scripts/*.R
 !data/**
 !README.md
 !results/final_summary_iters.rds
