@@ -1,0 +1,14 @@
+*
+!*/
+!.gitignore
+!**/*.R
+!data/**
+!README.md
+!results/final_summary_iters.rds
+!results/descriptives.rds
+!results/robustness_listwise_deletion.rds
+!results/robustness_worst_case_bounds.rds
+!results/robustness_rolling_7day.rds
+!results/robustness_rolling_14day.rds
+!results/robustness_lagged_final_summary.rds
+!results/heterogeneity_officer_stops.rds
